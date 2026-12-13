@@ -21,6 +21,8 @@ Then('the Coach status should be {string}', async function (expected) {
 });
 Then('the recommended card should be {string}', async function (expected) {
   assert.equal(await this.page.locator('#card').textContent(), expected);
+    assert.equal(await this.page.locator('#revision').textContent(), 
+    String(this.initialState.view.revision));
 });
 Then('the rule citation should be {string}', async function (expected) {
   assert.equal(await this.page.locator('#citation').textContent(), expected);
